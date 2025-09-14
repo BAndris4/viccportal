@@ -20,3 +20,13 @@
 | 018 | Rendezés pontszám alapján         | Viccek rendezése értékelés szerint        | v0.5   | Lista rendezése legmagasabbtól legalacsonyabb pontszám szerint.                         |
 | 019 | Rendezés legújabb alapján         | Viccek rendezése feltöltési dátum szerint | v0.5   | Lista rendezése legújabb viccek felé.                                                   |
 | 020 | Rendezés legrégebbi alapján       | Viccek rendezése régi dátum szerint       | v0.5   | Lista rendezése a legrégebben feltöltött viccektől kezdve.                              |
+| 021 | Vicc típusának kiválasztása       | Szöveges vagy képes vicc feltöltése       | v0.6   | Feltöltésnél választási lehetőség: szöveg alapú vagy kép alapú vicc.                    |
+| 022 | Képes vicc hozzáadása             | Kép alapú vicc feltöltése                 | v0.6   | Felhasználó képet tölthet fel, amit a rendszer viccként kezel.                          |
+| 023 | Képes vicc törlése                | Kép alapú vicc törlése                    | v0.6   | Feltöltő törölheti bárki képes viccét.                                                  |
+| 024 | Képes vicc módosítása             | Kép alapú vicc szerkesztése               | v0.6   | Kép alapú vicc leírása szerkeszthető.                                                   |
+| 025 | Viccek kategorizálása             | Viccek kategóriákba sorolása              | v0.7   | Feltöltésnél megadható vicc kategória (pl. állatos, politikai, geek).                   |
+| 026 | Szűrés kategóriák alapján         | Viccek szűrése kategóriák szerint         | v0.7   | Felhasználó csak adott kategóriába tartozó vicceket láthat.                             |
+| 027 | Véletlen vicc                     | Random vicc megjelenítése gombnyomásra    | v0.7   | Egy gombbal véletlenszerű viccet jelenít meg az adatbázisból.                           |
+| 028 | Főoldal formázása                 | A főoldal UI javítása                     | v0.8   | A dizájn letisztultabbá tétele, elemek egységes stílusban.                              |
+| 029 | Sötét mód                         | Dark mode beállítása                      | v0.8   | Felhasználó átválthat világos és sötét megjelenítés között.                             |
+| 030 | Reszponzivitás                    | Mobil- és tableteszközök támogatása       | v1.0   | A webapp teljesen reszponzív, minden képernyőméreten jól használható.                   |
