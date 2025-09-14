@@ -1,0 +1,12 @@
+| ID  | Név                               | Követelmény                               | Verzió | Megjegyzés                                                                              |
+| --- | --------------------------------- | ----------------------------------------- | ------ | --------------------------------------------------------------------------------------- |
+| 001 | Főoldal                           | A főoldal listázza a vicceket             | v0.1   | A kezdőoldal megjeleníti az adatbázisban tárolt viccek listáját, alapvető navigációval. |
+| 002 | Vicc adatbázis                    | A rendszer tárolja a vicceket             | v0.1   | Adatbázis-struktúra létrehozása a szöveges viccek tárolásához (ID, szöveg, dátum).      |
+| 003 | Vicc hozzáadása                   | Új vicc feltöltése a listába              | v0.2   | Felhasználó új viccet küldhet be űrlapon keresztül, ami az adatbázisba kerül.           |
+| 004 | Vicc törlése                      | Meglévő vicc törlése                      | v0.2   | Felhasználó törölhet vicceket (Törlés gomb + backend törlés endpoint).                         |
+| 005 | Vicc módosítása                   | Meglévő vicc szerkesztése                 | v0.2   | Bárki módosíthatja a vicc szövegét. Az adatbázis menti a változásokat (backend).               |
+| 006 | Közzététel idejének megjelenítése | Vicc hozzáadásának dátuma látható         | v0.2   | Minden vicc listázásánál látszik a közzététel időbélyege.                               |
+| 007 | Módosítás jelzése                 | Mutatja ha egy vicc szerkesztve lett      | v0.3   | A viccek mellett egy ikon/flag jelzi, ha a tartalom utólag szerkesztve lett.            |
+| 008 | Vicc megnyitása                   | Vicc külön oldalon való megnyitása        | v0.3   | Kattintással egy vicc részletes nézetben új oldalon jelenik meg.                        |
+| 009 | Vicc értékelése                   | Viccek pontozása                          | v0.4   | Felhasználók pozitív/negatív szavazatot adhatnak a viccekre.                            |
+| 010 | Hozzászólások adatbázis           | Hozzászólások tárolása adatbázisban       | v0.4   | Adatmodell kialakítása hozzászólásokhoz (ID, vicc\_ID, szöveg, user\_ID, dátum).        |
