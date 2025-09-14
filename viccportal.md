@@ -10,3 +10,13 @@
 | 008 | Vicc megnyitása                   | Vicc külön oldalon való megnyitása        | v0.3   | Kattintással egy vicc részletes nézetben új oldalon jelenik meg.                        |
 | 009 | Vicc értékelése                   | Viccek pontozása                          | v0.4   | Felhasználók pozitív/negatív szavazatot adhatnak a viccekre.                            |
 | 010 | Hozzászólások adatbázis           | Hozzászólások tárolása adatbázisban       | v0.4   | Adatmodell kialakítása hozzászólásokhoz (ID, vicc\_ID, szöveg, user\_ID, dátum).        |
+| 011 | Hozzászólás írása                 | Felhasználó hozzászólhat vicchez          | v0.4   | Minden vicc részletes oldalán lehet kommentelni.                                        |
+| 012 | Hozzászólás törlése               | Meglévő hozzászólás törlése               | v0.4   | Felhasználó törölheti bárki kommentjét.                                                 |
+| 013 | Hozzászólás módosítása            | Meglévő hozzászólás szerkesztése          | v0.4   | Komment szövegének módosítása, a rendszer menti a változást.                            |
+| 014 | Hozzászólás módosításának jelzése | Ikon mutatja ha módosítva lett            | v0.4   | Ha egy komment szerkesztve lett, a felületen látszik a "módosítva" státusz.             |
+| 015 | Hozzászólás ideje                 | Hozzászólás közzététel ideje látható      | v0.4   | Minden hozzászólásnál látszik a dátum/időbélyeg.                                        |
+| 016 | Hozzászólás értékelése            | Hozzászólások pontozása                   | v0.4   | Kommentek pozitív/negatív értékelése a közösség által.                                  |
+| 017 | Vicc megosztása                   | Vicc megosztása más platformon            | v0.4   | Gomb a viccek közvetlen megosztására (link másolása).             |
+| 018 | Rendezés pontszám alapján         | Viccek rendezése értékelés szerint        | v0.5   | Lista rendezése legmagasabbtól legalacsonyabb pontszám szerint.                         |
+| 019 | Rendezés legújabb alapján         | Viccek rendezése feltöltési dátum szerint | v0.5   | Lista rendezése legújabb viccek felé.                                                   |
+| 020 | Rendezés legrégebbi alapján       | Viccek rendezése régi dátum szerint       | v0.5   | Lista rendezése a legrégebben feltöltött viccektől kezdve.                              |
