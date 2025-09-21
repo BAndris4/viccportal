@@ -4,9 +4,29 @@
 # User stories
 1. János bácsi megnyitja a viccportált, hogy kikapcsolódjon a nap végén. Böngészi a vicceket, kiválasztja a neki tetszőket, és jegyzeteli a legjobbakat, hogy este meg tudja nevettetni a családját.
 
+**Taskok:**  
+- Backend: viccek lekérése az adatbázisból  
+- Backend: rendezés pontszám/dátum/kategória szerint  
+- Frontend: lista megjelenítése főoldalon  
+- Frontend: kattintásos kiválasztás és jegyzet mentése  
+- Teszt: ellenőrizni, hogy a lista helyesen jelenik meg minden szűrés/rendezés esetén  
+
 2. Julcsi rákattint a „véletlen vicc” gombra, hogy új, ismeretlen poénokkal találkozzon. A megjelenő vicc annyira abszurd, hogy hangosan felnevet, majd a legjobb viccet megosztja a barátaival, hogy ők is nevethessenek.
 
+**Taskok:**  
+- Backend: véletlenszerű vicc lekérése  
+- Frontend: véletlen vicc megjelenítése modálban vagy külön dobozban  
+- Frontend: „megosztás” gomb implementálása  
+- Teszt: véletlen vicc mindig megjelenik, és a megosztás működik  
+
 3. Gábor szűrni szeretné a vicceket „állatos” kategóriára, hogy gyorsan megtalálja a kedvenc témáját. Rendezés után kiválasztja a legviccesebb állatos viccet, és elmenti későbbre, hogy a barátaival megoszthassa.
+
+**Taskok:**  
+- Backend: szűrés kategória alapján  
+- Backend: rendezés pontszám szerint  
+- Frontend: szűrő és rendező gombok implementálása  
+- Frontend: kiválasztott vicc mentése későbbre  
+- Teszt: szűrés és mentés helyesen működik  
 
 4. Mária minden viccet értékel a portálon, hogy a rendszer tudja, melyik poén a legnépszerűbb. A legviccesebb viccnél hangosan nevet, majd pontozza, így segít más felhasználóknak a kiválasztásban.
 
