@@ -45,3 +45,6 @@
 21. Éva módosítja a kommentjét, hogy pontosabb legyen és jobban illeszkedjen a vicchez. A változtatás után elégedett, hogy a hozzászólása relevánsabbá vált.
 
 22. Andris törli a hibás kommentjét, hogy a portál tartalma rendezett maradjon. A közösség könnyebben olvashatja a releváns kommenteket, így mindenki jobban élvezheti a vicceket.
+
+# Class diagram
+![](class_diagram.png)
