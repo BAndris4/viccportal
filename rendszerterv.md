@@ -30,11 +30,35 @@
 
 4. Mária minden viccet értékel a portálon, hogy a rendszer tudja, melyik poén a legnépszerűbb. A legviccesebb viccnél hangosan nevet, majd pontozza, így segít más felhasználóknak a kiválasztásban.
 
+**Taskok:**  
+- Frontend: pontozó UI implementálása  
+- Backend: pontozás mentése adatbázisba  
+- Frontend: pontszám visszajelzés a felhasználónak  
+- Teszt: pontszám mentése és helyes megjelenítése  
+
 5. Laci megosztja a kedvenc vicceket barátaival a portál „megosztás” funkciójával, hogy a közösség együtt nevethessen. A megosztás után elégedetten folytatja a böngészést, és felfrissül a viccek által.
+
+**Taskok:**  
+- Frontend: „megosztás” gomb implementálása  
+- Backend: megosztás link generálása  
+- Frontend: link küldése barátoknak (pl. copy vagy social share)  
+- Teszt: link működik és a megosztott vicc megjelenik  
 
 6. Anna új viccet hoz létre a munkahelyi stresszről, hogy a közösség szórakozhasson. Feltölti a portálra, látja az első lájkokat, és örömmel reagál a visszajelzésekre, ami motiválja a következő vicc elkészítésére.
 
+**Taskok:**  
+- Frontend: vicc feltöltési űrlap implementálása  
+- Backend: új vicc mentése adatbázisba  
+- Frontend: visszajelzés a sikeres feltöltésről  
+- Teszt: új vicc valóban megjelenik a listában  
+
 7. Péter meglévő viccét módosítja, hogy még viccesebb legyen a közösség számára. Hozzáad egy humoros elemet, majd elmenti az új verziót, így a portálon a legfrissebb, legszórakoztatóbb vicc jelenik meg.
+
+**Taskok:**  
+- Frontend: szerkesztő UI implementálása  
+- Backend: vicc módosítása az adatbázisban  
+- Frontend: frissített vicc megjelenítése  
+- Teszt: módosítás mentése és helyes visszaadás
 
 8. Zsófi hozzászólást ír egy vicchez, hogy elmondja a véleményét és más felhasználókkal interakcióba lépjen. A kommentje hasznos és vicces, így hozzájárul a közösség aktivitásához.
 
