@@ -48,3 +48,6 @@
 
 # Class diagram
 ![](class_diagram.png)
+
+# Adatbázis terv
+![](adatbazis_terv.png)
