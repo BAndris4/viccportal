@@ -62,11 +62,35 @@
 
 8. Zsófi hozzászólást ír egy vicchez, hogy elmondja a véleményét és más felhasználókkal interakcióba lépjen. A kommentje hasznos és vicces, így hozzájárul a közösség aktivitásához.
 
+**Taskok:**  
+- Frontend: hozzászólás űrlap implementálása  
+- Backend: hozzászólás mentése  
+- Frontend: hozzászólás megjelenítése a vicc alatt  
+- Teszt: hozzászólás mentése és megjelenítése  
+
 9. Tamás minden hozzászólást értékel, hogy a portál kiemelje a legjobb kommenteket. A pozitív visszajelzésekkel motiválja a többieket, és segít, hogy a legviccesebb kommentek könnyen megtalálhatók legyenek.
+
+**Taskok:**  
+- Frontend: pontozó gomb implementálása a kommentekhez  
+- Backend: pontozás mentése adatbázisban  
+- Frontend: pontszám frissítése a UI-ban  
+- Teszt: pontozás mentése helyesen  
 
 10. Éva módosítja a saját hozzászólását, hogy pontosabban fejezze ki a véleményét és növelje a humorhatást. A módosítás után elégedetten látja, hogy a komment jobban illeszkedik a vicchez.
 
+**Taskok:**  
+- Frontend: komment szerkesztő UI  
+- Backend: komment módosítása  
+- Frontend: frissített komment megjelenítése  
+- Teszt: módosítás mentése és helyes visszaadás  
+
 11. Andris hibás kommentjét törli, hogy a portál tartalma tiszta és érthető maradjon. A gyors intézkedésével segít a közösségnek, hogy a fontos kommentek jobban kiemelkedjenek.
+
+**Taskok:**  
+- Frontend: törlés gomb implementálása  
+- Backend: komment törlése az adatbázisból  
+- Frontend: komment eltávolítása a felületről  
+- Teszt: törölt komment nem jelenik meg  
 
 12. János bácsi újra böngészi a vicceket, mert szeretné felfedezni a legújabb poénokat. Kiválasztja a legviccesebbeket, és megjegyzi őket, hogy a családjával is megoszthassa.
 
