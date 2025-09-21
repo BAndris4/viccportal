@@ -31,3 +31,17 @@
 14. Gábor újra szűr „politikai” viccekre, hogy gyorsan megtalálja a témájához illő poénokat. Kiválasztja a legviccesebbet, és elmenti, hogy később könnyen visszatérhessen hozzá.
 
 15. Mária tovább pontozza a vicceket, hogy a legnépszerűbb poénok előrébb kerüljenek. Egy rossz vicc ellenére hangosan nevet, és pontozza, így segít a közösségnek a kiválasztásban.
+
+16. Laci új viccet oszt meg, hogy a barátai is nevethessenek. A megosztás után folytatja a böngészést, így élvezetessé téve a portál használatát.
+
+17. Anna új viccet készít a munkahelyi koffeinhiányról, és feltölti a portálra. A lájkok növekedése motiválja, hogy a következő viccet még viccesebbre készítse.
+
+18. Péter módosítja a viccét, hozzáad egy beszélő banánt, hogy még szórakoztatóbb legyen. Az új vicc azonnal népszerűvé válik, és a közösség nagyra értékeli a kreativitását.
+
+19. Zsófi új hozzászólást ír, hogy reagáljon a viccre. A kommentje humoros és releváns, így növeli a közösség interakcióját.
+
+20. Tamás minden kommentet értékel, hogy kiemelje a legjobb reakciókat. A pozitív visszajelzés motiválja a többieket, és élénkíti a portál közösségét.
+
+21. Éva módosítja a kommentjét, hogy pontosabb legyen és jobban illeszkedjen a vicchez. A változtatás után elégedett, hogy a hozzászólása relevánsabbá vált.
+
+22. Andris törli a hibás kommentjét, hogy a portál tartalma rendezett maradjon. A közösség könnyebben olvashatja a releváns kommenteket, így mindenki jobban élvezheti a vicceket.
