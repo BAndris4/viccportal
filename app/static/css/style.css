@@ -42,3 +42,81 @@ body {
     content: "”";
 }
 
+.joke-container {
+    background-color: #FFFAFB;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    color: #2B2C28;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 20px;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+.joke {
+    background-color: #FFFAFB;
+    border: 1px solid #E0E0E0;
+    border-radius: 10px;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 1em;
+}
+
+.joke-title {
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.joke-text {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    font-size: 1.2em;
+}
+
+.joke-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
+}
+
+.like-counter {
+    align-items: center;
+    align-self: center;
+    border: 1px solid #E0E0E0;
+    border-radius: 0.5em;
+    display: flex;
+    font-size: 1em;
+    height: 2.5em;
+    justify-content: center;
+    width: 2.5em;
+}
+
+button {
+    background-color: #FFFAFB;
+    border: 1px solid #E0E0E0;
+    border-radius: 0.5em;
+    cursor: pointer;
+    font-size: 1em;
+    height: 2.5em;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    width: 2.5em;
+}
+
+button:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.10);
+}
+
+.upvote::before {
+    content: "🔼";
+}
+
+.downvote::before {
+    content: "🔽";
+}
+
