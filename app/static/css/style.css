@@ -43,6 +43,7 @@ body {
 }
 
 .joke-container {
+    margin-top: 20px;
     background-color: #FFFAFB;
     border: 1px solid #E0E0E0;
     border-radius: 8px;
@@ -96,7 +97,7 @@ body {
     width: 2.5em;
 }
 
-button {
+.upvote, .downvote {
     background-color: #FFFAFB;
     border: 1px solid #E0E0E0;
     border-radius: 0.5em;
@@ -107,7 +108,7 @@ button {
     width: 2.5em;
 }
 
-button:hover {
+.upvote:hover, .downvote:hover {
     background-color: #f0f0f0;
     transform: scale(1.10);
 }
