@@ -97,7 +97,7 @@ body {
     width: 2.5em;
 }
 
-.upvote, .downvote {
+.upvote, .downvote, .joke-modify, .joke-delete {
     background-color: #FFFAFB;
     border: 1px solid #E0E0E0;
     border-radius: 0.5em;
@@ -121,3 +121,75 @@ body {
     content: "🔽";
 }
 
+.joke-add-container {
+    display: flex;
+    justify-content: center;
+}
+
+.joke-add-button {
+    color: #2B2C28;
+    width: 90%;
+    background-color: #5BC0BE;
+    padding: 1em;
+    border: none;
+    border-radius: 0.5em;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    font-weight: 600;
+}
+
+.joke-add-button::before {
+    content: "Add New Joke";
+}
+
+.joke-add-button:hover {
+    background-color: #51a3a8;
+    transform: scale(1.05);
+}
+
+.joke-top-part, .joke-bottom-part {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.joke-modify::before {
+    content: "✏️";
+}
+
+.joke-modify:hover {
+    background-color: #f0f0f0;
+}
+
+.joke-delete:hover, .joke-modify:hover {
+    transform: scale(1.10);
+}
+
+.joke-delete {
+    background-color: #FF4C4C;
+}
+
+.joke-delete::before {
+    content: "🗑️";
+}
+
+.joke-delete:hover {
+    background-color: #b43838;
+}
+
+.joke .edited::after {
+    content: "Edited";
+    font-size: 0.9em;
+    color: #888;
+    font-style: italic;
+}
+
+.joke-bottom-part {
+     align-items: flex-end;
+}
+
+.created-at {
+    font-size: 0.9em;
+    color: #888;
+}
