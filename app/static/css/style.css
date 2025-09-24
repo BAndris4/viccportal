@@ -113,12 +113,18 @@ body {
     transform: scale(1.10);
 }
 
-.upvote::before {
-    content: "🔼";
+.upvote, .downvote, .joke-modify, .joke-delete {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1.5em 1.5em;
 }
 
-.downvote::before {
-    content: "🔽";
+.upvote {
+    background-image: url("../img/upvote_icon.svg");
+}
+
+.downvote {
+    background-image: url("../img/downvote_icon.svg");
 }
 
 .joke-add-button-container {
@@ -154,8 +160,8 @@ body {
     justify-content: space-between;
 }
 
-.joke-modify::before {
-    content: "✏️";
+.joke-modify {
+    background-image: url("../img/modify_icon.svg");
 }
 
 .joke-modify:hover {
@@ -168,10 +174,7 @@ body {
 
 .joke-delete {
     background-color: #FF4C4C;
-}
-
-.joke-delete::before {
-    content: "🗑️";
+    background-image: url("../img/delete_icon.svg");
 }
 
 .joke-delete:hover {
