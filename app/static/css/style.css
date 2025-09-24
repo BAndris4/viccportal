@@ -121,7 +121,7 @@ body {
     content: "🔽";
 }
 
-.joke-add-container {
+.joke-add-button-container {
     display: flex;
     justify-content: center;
 }

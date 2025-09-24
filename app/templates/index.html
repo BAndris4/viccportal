@@ -12,7 +12,7 @@
         <div class="quote">The funniest jokes you have ever seen...</div>
     </nav>
     
-    <div class="joke-add-container">
+    <div class="joke-add-button-container">
         <button class="joke-add-button"></button>
     </div>
     
@@ -82,6 +82,29 @@
                 <div class="created-at">2025-09-21</div>
             </div>
     </main>
+
+    <div class="add-joke-container">
+        <div class="add-joke-container-content">
+            <div class="add-joke-container-header">
+                <h2 class="add-joke-header-title">Add New Joke</h2>
+                <button class="close-button"></button>
+            </div>
+            <form>
+                <div class="add-joke-form-group">
+                    <label class="form-label" for="jokeTitle">Joke Title</label>
+                    <input type="text" id="jokeTitle" class="form-input" placeholder="Enter a catchy title for your joke..." required>
+                </div>
+                <div class="add-joke-form-group">
+                    <label class="form-label" for="jokeText">Joke Content</label>
+                    <textarea id="jokeText" class="form-textarea" placeholder="Tell us your joke..." required></textarea>
+                </div>
+                <div class="add-joke-form-buttons">
+                    <button type="button" class="cancel-button">Cancel</button>
+                    <button type="submit" class="add-button">Add Joke</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
 </body>
 </html>
