@@ -333,3 +333,41 @@ body {
     background-color: #d0d0d0;
     transform: translateY(-2px);
 }
+
+.sort-container {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #E0E0E0;
+}
+
+.sort-label {
+    font-weight: 600;
+    color: #2B2C28;
+    font-size: 1.1em;
+}
+
+.sort-select {
+    padding: 0.5em 1em;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: "Inter", sans-serif;
+    background-color: #FFFAFB;
+    color: #2B2C28;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    min-width: 180px;
+}
+
+.sort-select:focus {
+    outline: none;
+    border-color: #5BC0BE;
+    box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.1);
+}
+
+.sort-select:hover {
+    border-color: #5BC0BE;
+}

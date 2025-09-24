@@ -16,7 +16,18 @@
         <button class="joke-add-button" onclick="openAddJokeContainer()"></button>
     </div>
     
-    <main class="joke-container">
+    <main id='jokesContainer' class="joke-container">
+
+        <div class="sort-container">
+            <label class="sort-label" for="sortSelect">Sort by:</label>
+            <select id="sortSelect" class="sort-select" onchange="sortJokes()">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="most-liked">Most Liked</option>
+                <option value="least-liked">Least Liked</option>
+            </select>
+        </div>
+
         <div class="joke">
             <div class="joke-top-part">
                 <div class="joke-title-container">
@@ -36,7 +47,6 @@
                 </div>
                 <div class="created-at">2025-09-23</div>
             </div>
-            
         </div>
 
         <div class="joke">
@@ -71,7 +81,6 @@
                     <button class="joke-delete"></button>
                 </div>
             </div>
-            
             <div class="joke-text">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Maxime, explicabo architecto ullam consectetur rerum, tempore excepturi modi aliquam iste aut sed ducimus at. Labore ullam est accusamus facere, minus eius. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos repellendus fugit laboriosam, harum numquam eaque maxime sapiente sequi rem voluptas corporis quis quod, libero delectus excepturi quia reprehenderit assumenda eligendi! Lorem, ipsum dolor sit amet consectetur adipisicing elit. In eveniet harum recusandae ut tenetur vel rerum, ex molestiae cum reprehenderit blanditiis aliquam neque, incidunt, commodi consequuntur corporis et eligendi! Eum.</div>
             <div class="joke-bottom-part">
                 <div class="joke-actions">
@@ -81,6 +90,7 @@
                 </div>
                 <div class="created-at">2025-09-21</div>
             </div>
+        </div>
     </main>
 
     <div id="addJokeContainer" class="add-joke-container">
