@@ -34,7 +34,7 @@
                     <div class="joke-title">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure, autem?</div>
                 </div>
                 <div class="joke-actions">
-                    <button class="joke-modify"></button>
+                    <button class="joke-modify" onclick="openEditJokeContainer(this, event)"></button>
                     <button class="joke-delete"></button>
                 </div>
             </div>
@@ -115,6 +115,28 @@
             </form>
         </div>
     </div>
+    <div id="editJokeContainer" class="edit-joke-container">
+    <div class="edit-joke-container-content">
+        <div class="edit-joke-container-header">
+            <h2 class="edit-joke-header-title">Edit Joke</h2>
+            <button class="close-button" onclick="closeEditJokeContainer()"></button>
+        </div>
+        <form>
+            <div class="edit-joke-form-group">
+                <label class="form-label" for="editJokeTitle">Joke Title</label>
+                <input type="text" id="editJokeTitle" class="form-input" placeholder="Enter a catchy title for your joke..." required>
+            </div>
+            <div class="edit-joke-form-group">
+                <label class="form-label" for="editJokeText">Joke Content</label>
+                <textarea id="editJokeText" class="form-textarea" placeholder="Tell us your joke..." required></textarea>
+            </div>
+            <div class="edit-joke-form-buttons">
+                <button type="button" class="cancel-button" onclick="closeEditJokeContainer()">Cancel</button>
+                <button type="submit" class="save-button">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
 
     <script src="../static/js/main.js"></script>
 </body>
