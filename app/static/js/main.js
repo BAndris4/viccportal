@@ -123,3 +123,10 @@ document.addEventListener('keydown', function(event) {
         closeEditJokeContainer();
     }
 });
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".joke-modify").forEach(button => {
+        button.addEventListener("click", (event) => {
+            openEditJokeContainer(button, event);
+        });
+    });
+});
