@@ -10,18 +10,65 @@ function closeAddJokeContainer() {
     document.body.style.overflow = 'auto';
 }
 
+let currentEditingJoke = null;
+
+function edit_joke(jokeId) {
+    const joke = document.getElementById(`joke-${jokeId}`);
+    const title = joke.querySelector('.joke-title').textContent;
+    const text = joke.querySelector('.joke-text').textContent;
+    
+    document.getElementById('editJokeTitle').value = title;
+    document.getElementById('editJokeText').value = text;
+    
+    const form = document.getElementById('editJokeForm');
+    form.action = `/jokes/${jokeId}/edit`;
+    
+    currentEditingJoke = {
+        id: jokeId,
+        element: joke
+    };
+    
+    const container = document.getElementById('editJokeContainer');
+    container.classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeEditJokeContainer() {
+    const container = document.getElementById('editJokeContainer');
+    container.classList.remove('show');
+    document.body.style.overflow = 'auto';
+    currentEditingJoke = null;
+}
+
 window.addEventListener('click', function(event) {
     const container = document.getElementById('addJokeContainer');
+    const editContainer = document.getElementById('editJokeContainer');
+    
     if (event.target === container) {
         closeAddJokeContainer();
+    }
+    if (event.target === editContainer) {
+        closeEditJokeContainer();
     }
 });
 
 document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         closeAddJokeContainer();
+        closeEditJokeContainer();
     }
 });
+
+function delete_joke(jokeId) {
+    fetch(`/jokes/${jokeId}/delete`, {
+        method: "POST"
+    }).then(() => {
+        const jokeElement = document.getElementById(`joke-${jokeId}`);
+        if (jokeElement) {
+            jokeElement.remove();
+        }
+    });
+}
 
 function sortJokes() {
     const sortSelect = document.getElementById('sortSelect');
@@ -58,78 +105,6 @@ function sortJokes() {
     
     jokes.forEach(joke => jokesContainer.appendChild(joke));
 }
-let currentEditingJoke = null;
-
-function openEditJokeContainer(button, event) {
-    if (event) event.stopPropagation();
-
-    const joke = button.closest('.joke');
-    currentEditingJoke = joke;
-    
-    const title = joke.querySelector('.joke-title').textContent;
-    const text = joke.querySelector('.joke-text').textContent;
-    
-    document.getElementById('editJokeTitle').value = title;
-    document.getElementById('editJokeText').value = text;
-    
-    const container = document.getElementById('editJokeContainer');
-    container.classList.add('show');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeEditJokeContainer() {
-    const container = document.getElementById('editJokeContainer');
-    container.classList.remove('show');
-    document.body.style.overflow = 'auto';
-    currentEditingJoke = null;
-}
-
-document.getElementById('editJokeContainer').querySelector('form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    if (currentEditingJoke) {
-        const newTitle = document.getElementById('editJokeTitle').value;
-        const newText = document.getElementById('editJokeText').value;
-        
-        currentEditingJoke.querySelector('.joke-title').textContent = newTitle;
-        currentEditingJoke.querySelector('.joke-text').textContent = newText;
-        
-        const titleContainer = currentEditingJoke.querySelector('.joke-title-container');
-        if (!titleContainer.querySelector('.edited')) {
-            const editedIndicator = document.createElement('div');
-            editedIndicator.className = 'edited';
-            titleContainer.appendChild(editedIndicator);
-        }
-        
-        closeEditJokeContainer();
-    }
-});
-
-window.addEventListener('click', function(event) {
-    const container = document.getElementById('addJokeContainer');
-    const editContainer = document.getElementById('editJokeContainer');
-    
-    if (event.target === container) {
-        closeAddJokeContainer();
-    }
-    if (event.target === editContainer) {
-        closeEditJokeContainer();
-    }
-});
-
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        closeAddJokeContainer();
-        closeEditJokeContainer();
-    }
-});
-document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".joke-modify").forEach(button => {
-        button.addEventListener("click", (event) => {
-            openEditJokeContainer(button, event);
-        });
-    });
-});
 
 function vote(jokeId, type) {
     fetch(`/jokes/${jokeId}/${type}`, {
@@ -143,16 +118,5 @@ function vote(jokeId, type) {
             currentScore -= 1;
         }
         scoreElement.textContent = currentScore;
-    });
-}
-
-function delete_joke(jokeId) {
-    fetch(`/jokes/${jokeId}/delete`, {
-        method: "POST"
-    }).then(() => {
-        const jokeElement = document.getElementById(`joke-${jokeId}`);
-        if (jokeElement) {
-            jokeElement.remove();
-        }
     });
 }

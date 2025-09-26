@@ -38,7 +38,7 @@
                 {% endif %}
             </div>
             <div class="joke-actions">
-                <button class="joke-modify"></button>
+                <button class="joke-modify" onclick="edit_joke({{joke.id}})"></button>
                 <button class="joke-delete" onclick="delete_joke({{joke.id}})"></button>
             </div>
         </div>
@@ -83,14 +83,14 @@
                 <h2 class="edit-joke-header-title">Edit Joke</h2>
                 <button class="close-button" onclick="closeEditJokeContainer()"></button>
             </div>
-            <form>
+            <form action="" method="POST" id="editJokeForm">
                 <div class="edit-joke-form-group">
                     <label class="form-label" for="editJokeTitle">Joke Title</label>
-                    <input type="text" id="editJokeTitle" class="form-input" placeholder="Enter a catchy title for your joke..." required>
+                    <input type="text" id="editJokeTitle" name="title" class="form-input" placeholder="Enter a catchy title for your joke..." required>
                 </div>
                 <div class="edit-joke-form-group">
                     <label class="form-label" for="editJokeText">Joke Content</label>
-                    <textarea id="editJokeText" class="form-textarea" placeholder="Tell us your joke..." required></textarea>
+                    <textarea id="editJokeText" name="content" class="form-textarea" placeholder="Tell us your joke..." required></textarea>
                 </div>
                 <div class="edit-joke-form-buttons">
                     <button type="button" class="cancel-button" onclick="closeEditJokeContainer()">Cancel</button>

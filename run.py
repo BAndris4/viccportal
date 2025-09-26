@@ -47,16 +47,14 @@ def show_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
     return render_template("show_joke.html", joke=joke)
 
-@app.route("/jokes/<int:joke_id>/edit", methods=["GET", "POST"])
+@app.route("/jokes/<int:joke_id>/edit", methods=["POST"])
 def edit_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
-    if request.method == "POST":
-        joke.content = request.form["content"]
-        joke.type = request.form.get("type", joke.type)
-        joke.category = request.form.get("category", joke.category)
-        db.session.commit()
-        return redirect(url_for("show_joke", joke_id=joke.id))
-    return render_template("edit_joke.html", joke=joke)
+    joke.title = request.form["title"]
+    joke.content = request.form["content"]
+    joke.modified = True
+    db.session.commit()
+    return redirect(request.referrer or url_for("index"))
 
 @app.route("/jokes/<int:joke_id>/delete", methods=["POST"])
 def delete_joke(joke_id):
