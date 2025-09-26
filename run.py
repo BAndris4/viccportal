@@ -3,10 +3,14 @@ from app import db
 from app.models import Comment, ImageJoke, Joke
 import time
 from datetime import datetime
+import os
 
 app = Flask(__name__, static_folder="app/static")
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///site.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+UPLOAD_FOLDER = "static/uploads"
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
 db.init_app(app)
 
 @app.route("/")
@@ -16,29 +20,75 @@ def index():
         joke.readable_time = datetime.fromtimestamp(joke.unix_time).strftime("%Y-%m-%d %H:%M")
     return render_template("index.html", jokes=jokes)
 
+
+def allowed_file(filename):
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
 @app.route("/jokes/new", methods=["GET", "POST"])
 def create_joke():
     if request.method == "POST":
         title = request.form["title"]
         content = request.form["content"]
-        type_ = request.form.get("type", "text")
+        joke_type = request.form.get("type", "text")
         category = request.form.get("category")
-        img_url = request.form.get("img_url")
+
         joke = Joke(
             title=title,
             content=content,
-            type=type_,
+            type=joke_type,
             unix_time=int(time.time()),
             score=0,
             category=category
         )
         db.session.add(joke)
-        db.session.commit()
+        db.session.commit() 
+    
+    return redirect(url_for("index"))
 
-        if img_url:
-            image_joke = ImageJoke(joke_id=joke.id, img_url=img_url)
-            db.session.add(image_joke)
-            db.session.commit()
+@app.route("/jokes/newImageJoke", methods=["POST"])
+def create_image_joke():
+    title = request.form["title"]
+    category = request.form.get("category")
+    img_file = request.files.get("img_url")
+
+    if not img_file or not img_file.filename or not allowed_file(img_file.filename):
+        return redirect(url_for("index"))
+
+    joke = Joke(
+        title=title,
+        content="", 
+        type="image",
+        unix_time=int(time.time()),
+        score=0,
+        category=category
+    )
+
+    db.session.add(joke)
+    db.session.commit()
+
+    import os, uuid
+    
+    file_extension = img_file.filename.rsplit(".", 1)[1].lower()
+    filename = str(uuid.uuid4()) + "." + file_extension
+    upload_dir = os.path.join("app", "static", "uploads")
+    os.makedirs(upload_dir, exist_ok=True)
+    filepath = os.path.join(upload_dir, filename)
+    
+    try:
+        img_file.save(filepath)
+    except Exception as e:
+        db.session.delete(joke)
+        db.session.commit()
+        return redirect(url_for("index"))
+
+    image_joke = ImageJoke(
+        joke_id=joke.id,
+        img_url=filename
+    )
+    
+    db.session.add(image_joke)
+    db.session.commit()
+
     return redirect(url_for("index"))
 
 
@@ -65,6 +115,10 @@ def edit_joke(joke_id):
 @app.route("/jokes/<int:joke_id>/delete", methods=["POST"])
 def delete_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
+    if joke.image:
+        img_path = os.path.join(app.root_path, "app", "static", "uploads", joke.image.img_url)
+        os.remove(img_path)
+        db.session.delete(joke.image)
     db.session.delete(joke)
     db.session.commit()
     return redirect(url_for("index"))
