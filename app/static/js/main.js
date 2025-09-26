@@ -130,3 +130,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+
+function vote(jokeId, type) {
+    fetch(`/jokes/${jokeId}/${type}`, {
+        method: "POST"
+    }).then(() => {
+        const scoreElement = document.getElementById(`score-${jokeId}`);
+        let currentScore = parseInt(scoreElement.textContent);
+        if (type === 'upvote') {
+            currentScore += 1;
+        } else if (type === 'downvote') {
+            currentScore -= 1;
+        }
+        scoreElement.textContent = currentScore;
+    });
+}
