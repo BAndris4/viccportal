@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ joke.title }} - Joke Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="title">Joke Portal</div>
+        <div class="quote">The funniest jokes you have ever seen...</div>
+    </nav>
+
+ 
+    <div class="joke-big" id="joke-{{ joke.id }}">
+        <div class="joke-header">
+            <h1 class="joke-title">{{ joke.title }}</h1>
+            {% if joke.modified %}
+            <span class="edited">Edited</span>
+            {% endif %}
+        </div>
+        <div class="joke-text-big">{{ joke.content }}</div>
+        <div class="joke-bottom-part">
+            <div class="joke-actions">
+                <div class="like-counter" id="score-{{ joke.id }}">{{ joke.score }}</div>
+                <button class="upvote" onclick="vote({{ joke.id }}, 'upvote')"></button>
+                <button class="downvote" onclick="vote({{ joke.id }}, 'downvote')"></button>
+            </div>
+            <div class="created-at">{{ joke.readable_time }}</div>
+        </div>
+    </div>
+
+
+        <section class="comments">
+            <h2>Comments</h2>
+            <div class="comment-list">
+                {% for comment in comments %}
+                <div class="comment" id="comment-{{ comment.id }}">
+                    <div class="comment-content">{{ comment.content }}</div>
+                    <div class="comment-footer">
+                        <div class="comment-actions">
+                            <span class="comment-score" id="comment-score-{{ comment.id }}">{{ comment.score }}</span>
+                            <button class="comment-upvote" onclick="vote_comment({{ comment.id }}, 'upvote')"></button>
+                            <button class="comment-downvote" onclick="vote_comment({{ comment.id }}, 'downvote')"></button>
+                        </div>
+                        <span class="comment-time">{{ comment.readable_time }}</span>
+                    </div>
+                </div>
+                {% else %}
+                <p>No comments yet. Be the first!</p>
+                {% endfor %}
+            </div>
+
+            <!-- Új komment form -->
+            <form class="add-comment" action="{{ url_for('create_comment', joke_id=joke.id) }}" method="POST">
+                <textarea name="content" placeholder="Add a comment..." required></textarea>
+                <button type="submit">Post Comment</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
