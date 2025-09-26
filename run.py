@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for
 from app import db
-from app.models import ImageJoke, Joke
+from app.models import Comment, ImageJoke, Joke
 import time
 
 app = Flask(__name__, static_folder="app/static")
@@ -59,6 +59,64 @@ def delete_joke(joke_id):
     db.session.delete(joke)
     db.session.commit()
     return redirect(url_for("index"))
+
+@app.route("/comments/new/<int:joke_id>", methods=["POST"])
+def create_comment(joke_id):
+    content = request.form["content"]
+    comment = Comment(
+        joke_id=joke_id,
+        content=content,
+        unix_time=int(time.time()),
+        score=0,
+        modified=False
+    )
+    db.session.add(comment)
+    db.session.commit()
+    return redirect(url_for("show_joke", joke_id=joke_id))
+
+@app.route("/comments/<int:comment_id>/edit", methods=["POST"])
+def edit_comment(comment_id):
+    comment = Comment.query.get_or_404(comment_id)
+    comment.content = request.form["content"]
+    comment.modified = True
+    db.session.commit()
+    return redirect(url_for("show_joke", joke_id=comment.joke_id))
+
+@app.route("/comments/<int:comment_id>/delete", methods=["POST"])
+def delete_comment(comment_id):
+    comment = Comment.query.get_or_404(comment_id)
+    joke_id = comment.joke_id
+    db.session.delete(comment)
+    db.session.commit()
+    return redirect(url_for("show_joke", joke_id=joke_id))
+
+@app.route("/jokes/<int:joke_id>/upvote", methods=["POST"])
+def upvote_joke(joke_id):
+    joke = Joke.query.get_or_404(joke_id)
+    joke.score += 1
+    db.session.commit()
+    return redirect(request.referrer or url_for("index"))
+
+@app.route("/jokes/<int:joke_id>/downvote", methods=["POST"])
+def downvote_joke(joke_id):
+    joke = Joke.query.get_or_404(joke_id)
+    joke.score -= 1
+    db.session.commit()
+    return redirect(request.referrer or url_for("index"))
+
+@app.route("/comments/<int:comment_id>/upvote", methods=["POST"])
+def upvote_comment(comment_id):
+    comment = Comment.query.get_or_404(comment_id)
+    comment.score += 1
+    db.session.commit()
+    return redirect(request.referrer or url_for("index"))
+
+@app.route("/comments/<int:comment_id>/downvote", methods=["POST"])
+def downvote_comment(comment_id):
+    comment = Comment.query.get_or_404(comment_id)
+    comment.score -= 1
+    db.session.commit()
+    return redirect(request.referrer or url_for("index"))
 
 if __name__ == "__main__":
     app.run(debug=True)
