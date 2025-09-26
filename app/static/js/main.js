@@ -163,3 +163,23 @@ function vote_comment(commentId, type) {
         document.getElementById(`comment-score-${commentId}`).innerText = data.score;
     });
 }
+
+// Theme toggle functionality
+let isDarkTheme = false;
+
+function toggleTheme() {
+    isDarkTheme = !isDarkTheme;
+    document.documentElement.setAttribute('data-theme', isDarkTheme ? 'dark' : 'light');
+    
+    // Store theme preference
+    localStorage.setItem('theme', isDarkTheme ? 'dark' : 'light');
+}
+
+// Load saved theme on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        isDarkTheme = savedTheme === 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+});

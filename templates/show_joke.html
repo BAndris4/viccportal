@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <nav class="navbar">
+    <nav class="navbar" onclick="toggleTheme()">
         <div class="title">Joke Portal</div>
         <div class="quote">The funniest jokes you have ever seen...</div>
     </nav>
@@ -17,9 +17,14 @@
         <div class="joke-header">
             <h1 class="joke-title">{{ joke.title }}</h1>
             {% if joke.modified %}
-            <span class="edited">Edited</span>
+            <span class="edited"></span>
             {% endif %}
         </div>
+        {% if joke.image %}
+        <div class="joke-image-container">
+            <img class="joke-image" src="{{ url_for('static', filename='/uploads/' ~ joke.image.img_url) }}" alt="Joke Image">
+        </div>
+        {% endif %}
         <div class="joke-text-big">{{ joke.content }}</div>
         <div class="joke-bottom-part">
             <div class="joke-actions">
@@ -30,7 +35,6 @@
             <div class="created-at">{{ joke.readable_time }}</div>
         </div>
     </div>
-
 
         <section class="comments">
             <h2>Comments</h2>
@@ -52,7 +56,6 @@
                 {% endfor %}
             </div>
 
-            <!-- Új komment form -->
             <form class="add-comment" action="{{ url_for('create_comment', joke_id=joke.id) }}" method="POST">
                 <textarea name="content" placeholder="Add a comment..." required></textarea>
                 <button type="submit">Post Comment</button>
