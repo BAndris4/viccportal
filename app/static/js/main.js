@@ -1,14 +1,37 @@
+function openJokeTypeSelector() {
+    document.getElementById('jokeTypeSelector').classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeJokeTypeSelector() {
+    document.getElementById('jokeTypeSelector').classList.remove('show');
+    document.body.style.overflow = 'auto';
+}
+
 function openAddJokeContainer() {
-    const container = document.getElementById('addJokeContainer');
-    container.classList.add('show');
+    closeJokeTypeSelector();
+    document.getElementById('addJokeContainer').classList.add('show');
     document.body.style.overflow = 'hidden';
 }
 
 function closeAddJokeContainer() {
-    const container = document.getElementById('addJokeContainer');
-    container.classList.remove('show');
-    document.body.style.overflow = 'auto';
+    document.getElementById('addJokeContainer').classList.remove('show');
+    document.getElementById('jokeTypeSelector').classList.add('show');
+    document.body.style.overflow = 'hidden';
 }
+
+function openAddImageJokeContainer() {
+    closeJokeTypeSelector();
+    document.getElementById('addImageJokeContainer').classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeAddImageJokeContainer() {
+    document.getElementById('addImageJokeContainer').classList.remove('show');
+    document.getElementById('jokeTypeSelector').classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
 
 let currentEditingJoke = null;
 
@@ -41,14 +64,26 @@ function closeEditJokeContainer() {
 }
 
 window.addEventListener('click', function(event) {
-    const container = document.getElementById('addJokeContainer');
+    const addJokeContainer = document.getElementById('addJokeContainer');
     const editContainer = document.getElementById('editJokeContainer');
+    const addJokeTypeSelector = document.getElementById('jokeTypeSelector');
+    const addImageJokeContainer = document.getElementById('addImageJokeContainer');
+
     
-    if (event.target === container) {
+    if (event.target === addJokeContainer) {
         closeAddJokeContainer();
     }
+
     if (event.target === editContainer) {
         closeEditJokeContainer();
+    }
+
+    if (event.target === addJokeTypeSelector) {
+        closeJokeTypeSelector();
+    }
+
+    if (event.target === addImageJokeContainer) {
+        closeAddImageJokeContainer();
     }
 });
 
@@ -56,6 +91,8 @@ document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         closeAddJokeContainer();
         closeEditJokeContainer();
+        closeJokeTypeSelector();
+        closeAddImageJokeContainer();
     }
 });
 

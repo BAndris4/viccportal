@@ -13,7 +13,7 @@
     </nav>
     
     <div class="joke-add-button-container">
-        <button class="joke-add-button" onclick="openAddJokeContainer()"></button>
+        <button class="joke-add-button" onclick="openJokeTypeSelector()"></button>
     </div>
     
     <main id='jokesContainer' class="joke-container">
@@ -53,6 +53,19 @@
         </div>
     </div>
     {% endfor %}
+    
+    <div id="jokeTypeSelector" class="add-joke-container">
+        <div class="add-joke-container-content">
+            <div class="add-joke-container-header">
+                <h2 class="add-joke-header-title">Choose Joke Type</h2>
+                <button class="close-button" onclick="closeJokeTypeSelector()"></button>
+            </div>
+            <div class="add-joke-type-buttons">
+                <button type="button" class="text-button" onclick="openAddJokeContainer()">Text Joke</button>
+                <button type="button" class="image-button" onclick="openAddImageJokeContainer()">Image Joke</button>
+            </div>
+        </div>
+    </div>
 
     <div id="addJokeContainer" class="add-joke-container">
         <div class="add-joke-container-content">
@@ -72,6 +85,31 @@
                 <div class="add-joke-form-buttons">
                     <button type="button" class="cancel-button" onclick="closeAddJokeContainer()">Cancel</button>
                     <button type="submit" class="add-button">Add Joke</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="addImageJokeContainer" class="add-joke-container">
+        <div class="add-joke-container-content">
+            <div class="add-joke-container-header">
+                <h2 class="add-joke-header-title">Add New Joke</h2>
+                <button class="close-button" onclick="closeAddImageJokeContainer()"></button>
+            </div>
+            <form action="" method="POST" enctype="multipart/form-data">
+                <div class="add-joke-form-group">
+                    <label class="form-label" for="imageJokeTitle">Joke Title</label>
+                    <input type="text" id="imageJokeTitle" name="title" class="form-input" placeholder="Enter a catchy title..." required>
+                </div>
+                <div class="add-joke-form-group">
+                    <label class="custom-file-upload">
+                        Upload Image
+                        <input class="form-image" type="file" id="imageJokeFile" name="image" accept="image/*" required>
+                    </label>
+                </div>
+                <div class="add-joke-form-buttons">
+                    <button type="button" class="cancel-button" onclick="closeAddImageJokeContainer()">Cancel</button>
+                    <button type="submit" class="add-button">Add Image Joke</button>
                 </div>
             </form>
         </div>
@@ -99,6 +137,7 @@
             </form>
         </div>
     </div>
+
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>

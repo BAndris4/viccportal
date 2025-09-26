@@ -511,7 +511,67 @@ body {
     }
 }
 
-
 .add-joke-container .close-button::before {
     content: "×";
+}
+
+.add-joke-type-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 1em;
+}
+
+.add-joke-type-buttons .text-button, 
+.add-joke-type-buttons .image-button {
+    padding: 1em 2em;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 45%;
+}
+
+.add-joke-type-buttons .text-button {
+    background-color: #5BC0BE;
+    color: #2B2C28;
+}
+
+.add-joke-type-buttons .text-button:hover {
+    background-color: #51a3a8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(91, 192, 190, 0.3);
+}
+
+.add-joke-type-buttons .image-button {
+    background-color: #5BC0BE;
+    color: #2B2C28;
+}
+
+.add-joke-type-buttons .image-button:hover {
+    background-color: #51a3a8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 182, 182, 0.3);
+}
+
+.form-image {
+    display: none;
+}
+
+.custom-file-upload {
+    display: inline-block;
+    padding: 0.8em 1.5em;
+    cursor: pointer;
+    border-radius: 8px;
+    background-color: #5BC0BE;
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.custom-file-upload:hover {
+    background-color: #51a3a8;
 }
