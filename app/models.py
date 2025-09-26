@@ -4,9 +4,11 @@ class Joke(db.Model):
     __tablename__ = "jokes"
 
     id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
     content = db.Column(db.Text, nullable=False)
-    type = db.Column(db.String(50), nullable=False)   # e.g. "text", "image"
-    unix_time = db.Column(db.Integer, nullable=False) # store as epoch
+    type = db.Column(db.String(50), nullable=False)
+    unix_time = db.Column(db.Integer, nullable=False)
+    modified = db.Column(db.Boolean, default=False)
     score = db.Column(db.Integer, default=0)
     category = db.Column(db.String(100), nullable=True)
 

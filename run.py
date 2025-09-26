@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for
 from app import db
 from app.models import Comment, ImageJoke, Joke
 import time
+from datetime import datetime
 
 app = Flask(__name__, static_folder="app/static")
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///site.db"
@@ -11,6 +12,8 @@ db.init_app(app)
 @app.route("/")
 def index():
     jokes = Joke.query.all()
+    for joke in jokes:
+        joke.readable_time = datetime.fromtimestamp(joke.unix_time).strftime("%Y-%m-%d %H:%M")
     return render_template("index.html", jokes=jokes)
 
 @app.route("/jokes/new", methods=["GET", "POST"])
