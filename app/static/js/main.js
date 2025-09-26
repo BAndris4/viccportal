@@ -63,6 +63,7 @@ function delete_joke(jokeId) {
     fetch(`/jokes/${jokeId}/delete`, {
         method: "POST"
     }).then(() => {
+        console.log(jokeId)
         const jokeElement = document.getElementById(`joke-${jokeId}`);
         if (jokeElement) {
             jokeElement.remove();
@@ -115,5 +116,15 @@ function vote(jokeId, type) {
             currentScore -= 1;
         }
         scoreElement.textContent = currentScore;
+    });
+}
+
+function vote_comment(commentId, type) {
+    fetch(`/comments/${commentId}/${type}`, {
+        method: "POST"
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById(`comment-score-${commentId}`).innerText = data.score;
     });
 }

@@ -45,7 +45,13 @@ def create_joke():
 @app.route("/jokes/<int:joke_id>")
 def show_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
-    return render_template("show_joke.html", joke=joke)
+    joke.readable_time = datetime.fromtimestamp(joke.unix_time).strftime("%Y-%m-%d %H:%M")
+    
+    comments = Comment.query.filter_by(joke_id=joke.id).order_by(Comment.unix_time.desc()).all()
+    for c in comments:
+        c.readable_time = datetime.fromtimestamp(c.unix_time).strftime("%Y-%m-%d %H:%M")
+    
+    return render_template("show_joke.html", joke=joke, comments=comments)
 
 @app.route("/jokes/<int:joke_id>/edit", methods=["POST"])
 def edit_joke(joke_id):
@@ -98,28 +104,32 @@ def upvote_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
     joke.score += 1
     db.session.commit()
-    return redirect(request.referrer or url_for("index"))
+    return {"score": joke.score}
 
 @app.route("/jokes/<int:joke_id>/downvote", methods=["POST"])
 def downvote_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
     joke.score -= 1
     db.session.commit()
-    return redirect(request.referrer or url_for("index"))
+    return {"score": joke.score}
 
 @app.route("/comments/<int:comment_id>/upvote", methods=["POST"])
 def upvote_comment(comment_id):
     comment = Comment.query.get_or_404(comment_id)
     comment.score += 1
     db.session.commit()
-    return redirect(request.referrer or url_for("index"))
+    return {"score": comment.score}
+
 
 @app.route("/comments/<int:comment_id>/downvote", methods=["POST"])
 def downvote_comment(comment_id):
     comment = Comment.query.get_or_404(comment_id)
     comment.score -= 1
     db.session.commit()
-    return redirect(request.referrer or url_for("index"))
+    return {"score": comment.score}
+
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)

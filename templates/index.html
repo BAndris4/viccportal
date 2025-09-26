@@ -29,29 +29,31 @@
         </div>
 
     {% for joke in jokes %}
-    <div class="joke" id="joke-{{ joke.id }}">
-        <div class="joke-top-part">
-            <div class="joke-title-container">
-                <div class="joke-title">{{ joke.title }}</div>
-                {% if joke.modified %}
-                <div class="edited"></div>
-                {% endif %}
-            </div>
-            <div class="joke-actions">
-                <button class="joke-modify" onclick="edit_joke({{joke.id}})"></button>
-                <button class="joke-delete" onclick="delete_joke({{joke.id}})"></button>
-            </div>
+<div class="joke" id="joke-{{ joke.id }}" onclick="location.href='{{ url_for('show_joke', joke_id=joke.id) }}'">
+    <div class="joke-top-part">
+        <div class="joke-title-container">
+            <div class="joke-title">{{ joke.title }}</div>
+            {% if joke.modified %}
+            <div class="edited"></div>
+            {% endif %}
         </div>
-        <div class="joke-text">{{ joke.content }}</div>
-        <div class="joke-bottom-part">
-            <div class="joke-actions">
-                <div class="like-counter" id="score-{{ joke.id }}">{{ joke.score }}</div>
-                <button class="upvote" onclick="vote({{ joke.id }}, 'upvote')"></button>
-                <button class="downvote" onclick="vote({{ joke.id }}, 'downvote')"></button>
-            </div>
-            <div class="created-at">{{ joke.readable_time }}</div>
+        <div class="joke-actions">
+            <button class="joke-modify" onclick="event.stopPropagation(); edit_joke({{joke.id}})"></button>
+            <button class="joke-delete" onclick="event.stopPropagation(); delete_joke({{joke.id}})"></button>
         </div>
     </div>
+    <div class="joke-text">{{ joke.content }}</div>
+    <div class="joke-bottom-part">
+        <div class="joke-actions">
+            <div class="like-counter" id="score-{{ joke.id }}">{{ joke.score }}</div>
+            <button class="upvote" onclick="event.stopPropagation(); vote({{ joke.id }}, 'upvote')"></button>
+            <button class="downvote" onclick="event.stopPropagation(); vote({{ joke.id }}, 'downvote')"></button>
+        </div>
+        <div class="created-at">{{ joke.readable_time }}</div>
+    </div>
+</div>
+
+
     {% endfor %}
 
     <div id="addJokeContainer" class="add-joke-container">
