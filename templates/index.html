@@ -46,7 +46,7 @@
 
         {% if joke.image %}
         <div class="joke-image">
-            <img src="{{ url_for('static', filename='/' ~ joke.image.img_url) }}" alt="Joke Image">
+            <img src="{{ url_for('static', filename='/uploads/' ~ joke.image.img_url) }}" alt="Joke Image">
         </div>
         {% endif %}
 
@@ -107,10 +107,6 @@
                 <div class="add-joke-form-group">
                     <label class="form-label" for="imageJokeTitle">Joke Title</label>
                     <input type="text" id="imageJokeTitle" name="title" class="form-input" placeholder="Enter a catchy title..." required>
-                </div>
-                <div class="add-joke-form-group">
-                    <label class="form-label" for="jokeText">Joke Content</label>
-                    <textarea id="jokeText" name="content" class="form-textarea" placeholder="Tell us your joke..." required></textarea>
                 </div>
                 <div class="add-joke-form-group">
                     <label class="custom-file-upload">

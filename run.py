@@ -3,6 +3,7 @@ from app import db
 from app.models import Comment, ImageJoke, Joke
 import time
 from datetime import datetime
+import os
 
 app = Flask(__name__, static_folder="app/static")
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///site.db"
@@ -82,7 +83,7 @@ def create_image_joke():
 
     image_joke = ImageJoke(
         joke_id=joke.id,
-        img_url=f"uploads/{filename}"
+        img_url=filename
     )
     
     db.session.add(image_joke)
@@ -108,6 +109,10 @@ def edit_joke(joke_id):
 @app.route("/jokes/<int:joke_id>/delete", methods=["POST"])
 def delete_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
+    if joke.image:
+        img_path = os.path.join(app.root_path, "app", "static", "uploads", joke.image.img_url)
+        os.remove(img_path)
+        db.session.delete(joke.image)
     db.session.delete(joke)
     db.session.commit()
     return redirect(url_for("index"))
