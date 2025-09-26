@@ -1,18 +1,64 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect, url_for
 from app import db
-from app.models import Joke
-import os
+from app.models import ImageJoke, Joke
+import time
 
-static_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app", "static")
-app = Flask(__name__, static_folder=static_dir)
-
+app = Flask(__name__, static_folder="app/static")
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///site.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    jokes = Joke.query.all()
+    return render_template("index.html", jokes=jokes)
+
+@app.route("/jokes/new", methods=["GET", "POST"])
+def create_joke():
+    if request.method == "POST":
+        content = request.form["content"]
+        type_ = request.form.get("type", "text")
+        category = request.form.get("category")
+        img_url = request.form.get("img_url")
+        joke = Joke(
+            content=content,
+            type=type_,
+            unix_time=int(time.time()),
+            score=0,
+            category=category
+        )
+        db.session.add(joke)
+        db.session.commit()
+
+        if img_url:
+            image_joke = ImageJoke(joke_id=joke.id, img_url=img_url)
+            db.session.add(image_joke)
+            db.session.commit()
+    return redirect(url_for("index"))
+
+
+@app.route("/jokes/<int:joke_id>")
+def show_joke(joke_id):
+    joke = Joke.query.get_or_404(joke_id)
+    return render_template("show_joke.html", joke=joke)
+
+@app.route("/jokes/<int:joke_id>/edit", methods=["GET", "POST"])
+def edit_joke(joke_id):
+    joke = Joke.query.get_or_404(joke_id)
+    if request.method == "POST":
+        joke.content = request.form["content"]
+        joke.type = request.form.get("type", joke.type)
+        joke.category = request.form.get("category", joke.category)
+        db.session.commit()
+        return redirect(url_for("show_joke", joke_id=joke.id))
+    return render_template("edit_joke.html", joke=joke)
+
+@app.route("/jokes/<int:joke_id>/delete", methods=["POST"])
+def delete_joke(joke_id):
+    joke = Joke.query.get_or_404(joke_id)
+    db.session.delete(joke)
+    db.session.commit()
+    return redirect(url_for("index"))
 
 if __name__ == "__main__":
     app.run(debug=True)
