@@ -19,11 +19,13 @@ def index():
 @app.route("/jokes/new", methods=["GET", "POST"])
 def create_joke():
     if request.method == "POST":
+        title = request.form["title"]
         content = request.form["content"]
         type_ = request.form.get("type", "text")
         category = request.form.get("category")
         img_url = request.form.get("img_url")
         joke = Joke(
+            title=title,
             content=content,
             type=type_,
             unix_time=int(time.time()),
