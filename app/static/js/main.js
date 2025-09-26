@@ -145,3 +145,14 @@ function vote(jokeId, type) {
         scoreElement.textContent = currentScore;
     });
 }
+
+function delete_joke(jokeId) {
+    fetch(`/jokes/${jokeId}/delete`, {
+        method: "POST"
+    }).then(() => {
+        const jokeElement = document.getElementById(`joke-${jokeId}`);
+        if (jokeElement) {
+            jokeElement.remove();
+        }
+    });
+}

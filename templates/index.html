@@ -29,7 +29,7 @@
         </div>
 
     {% for joke in jokes %}
-    <div class="joke">
+    <div class="joke" id="joke-{{ joke.id }}">
         <div class="joke-top-part">
             <div class="joke-title-container">
                 <div class="joke-title">{{ joke.title }}</div>
@@ -39,7 +39,7 @@
             </div>
             <div class="joke-actions">
                 <button class="joke-modify"></button>
-                <button class="joke-delete"></button>
+                <button class="joke-delete" onclick="delete_joke({{joke.id}})"></button>
             </div>
         </div>
         <div class="joke-text">{{ joke.content }}</div>
