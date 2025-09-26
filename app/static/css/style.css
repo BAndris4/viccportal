@@ -158,8 +158,10 @@ body {
     transform: translateY(-1px) scale(1.02);
 }
 
-/* Add Joke Button */
 .joke-add-button-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
     margin-bottom: 2rem;
     text-align: center;
 }
@@ -210,7 +212,28 @@ body {
     transform: translateY(-2px) scale(1.05);
 }
 
-/* Sort Section */
+.random-joke-button {
+    width: 5em;
+    height: 5em;
+    border: 2px solid var(--border-gray);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1.5em 1.5em;
+    background-color: var(--bg-white);
+    background-image: url(/static/img/random_icon.svg);
+    position: relative;
+}
+
+.random-joke-button:hover {
+    background-color: var(--bg-gray);
+    transform: scale(1.2) rotate(360deg);
+    border-color: var(--accent-blue);
+    box-shadow: var(--shadow-medium);
+}
+
 .sort-container {
     background: var(--bg-white);
     padding: 1.8rem;
@@ -700,7 +723,6 @@ body {
     height: 200px;
 }
 
-/* Modal Windows */
 .add-joke-container, .edit-joke-container {
     display: none;
     position: fixed;
@@ -782,7 +804,6 @@ body {
     box-shadow: var(--shadow-medium);
 }
 
-/* Form Styles */
 .add-joke-form-group, .edit-joke-form-group {
     margin-bottom: 2em;
 }
@@ -877,7 +898,6 @@ body {
     box-shadow: var(--shadow-medium);
 }
 
-/* File Upload */
 .custom-file-upload {
     display: inline-block;
     padding: 1em 2em;

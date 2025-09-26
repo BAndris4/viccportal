@@ -183,3 +183,9 @@ document.addEventListener('DOMContentLoaded', function() {
         document.documentElement.setAttribute('data-theme', savedTheme);
     }
 });
+
+function randomJoke() {
+    ids = Array.from(document.querySelectorAll('.joke')).map(joke => joke.id.split('-')[1]);
+    const randomId = ids[Math.floor(Math.random() * ids.length)];
+    location.href = `/jokes/${randomId}`;
+}
