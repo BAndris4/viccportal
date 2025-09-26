@@ -73,6 +73,7 @@ function delete_joke(jokeId) {
 function sortJokes() {
     const sortSelect = document.getElementById('sortSelect');
     const jokesContainer = document.getElementById('jokesContainer');
+    const sortContainer = jokesContainer.querySelector('.sort-container');
     const jokes = Array.from(jokesContainer.querySelectorAll('.joke'));
     const sortValue = sortSelect.value;
 
@@ -99,10 +100,6 @@ function sortJokes() {
         }
     });
 
-    const sortContainer = jokesContainer.querySelector('.sort-container');
-    jokesContainer.innerHTML = '';
-    jokesContainer.appendChild(sortContainer);
-    
     jokes.forEach(joke => jokesContainer.appendChild(joke));
 }
 
