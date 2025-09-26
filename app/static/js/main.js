@@ -100,7 +100,6 @@ function delete_joke(jokeId) {
     fetch(`/jokes/${jokeId}/delete`, {
         method: "POST"
     }).then(() => {
-        console.log(jokeId)
         const jokeElement = document.getElementById(`joke-${jokeId}`);
         if (jokeElement) {
             jokeElement.remove();

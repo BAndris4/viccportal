@@ -17,7 +17,6 @@
     </div>
     
     <main id='jokesContainer' class="joke-container">
-
         <div class="sort-container">
             <label class="sort-label" for="sortSelect">Sort by:</label>
             <select id="sortSelect" class="sort-select" onchange="sortJokes()">
@@ -43,8 +42,8 @@
             </div>
         </div>
         {% if joke.image %}
-        <div class="joke-image">
-            <img src="{{ url_for('static', filename='/uploads/' ~ joke.image.img_url) }}" alt="Joke Image">
+        <div class="joke-image-container">
+            <img class="joke-image" src="{{ url_for('static', filename='/uploads/' ~ joke.image.img_url) }}" alt="Joke Image">
         </div>
         {% endif %}
         <div class="joke-text">{{ joke.content }}</div>
@@ -57,8 +56,6 @@
             <div class="created-at">{{ joke.readable_time }}</div>
         </div>
     </div>
-
-
     {% endfor %}
     
     <div id="jokeTypeSelector" class="add-joke-container">

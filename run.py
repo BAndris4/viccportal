@@ -115,6 +115,7 @@ def edit_joke(joke_id):
 @app.route("/jokes/<int:joke_id>/delete", methods=["POST"])
 def delete_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
+    Comment.query.filter_by(joke_id=joke.id).delete()
     if joke.image:
         img_path = os.path.join(app.root_path, "app", "static", "uploads", joke.image.img_url)
         os.remove(img_path)

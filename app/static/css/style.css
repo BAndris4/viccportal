@@ -842,3 +842,10 @@ body {
 .custom-file-upload:hover {
     background-color: #51a3a8;
 }
+
+.joke-image {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-top: 1em;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
