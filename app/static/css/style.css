@@ -820,7 +820,7 @@ body {
     width: 100%;
     padding: 1em;
     border: 3px solid var(--border-gray);
-    color: var(--primary-gray)
+    color: var(--primary-gray);
     border-radius: 15px;
     font-size: 1em;
     font-family: "Inter", sans-serif;
