@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joke portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar" onclick="toggleTheme()">
+        <div class="title">Joke Portal</div>
+        <div class="quote">The funniest jokes you have ever seen...</div>
+    </nav>
+    
+    <div class="joke-add-button-container">
+        <button class="joke-add-button" onclick="openJokeTypeSelector()"></button>
+        <button class="random-joke-button" onclick="randomJoke()"></button>
+    </div>
+    
+    <main id='jokesContainer' class="joke-container">
+        <div class="sort-container">
+            <label class="sort-label" for="sortSelect">Sort by:</label>
+            <select id="sortSelect" class="sort-select" onchange="sortJokes()">
+                <option value="oldest">Oldest First</option>
+                <option value="newest">Newest First</option>
+                <option value="most-liked">Most Liked</option>
+                <option value="least-liked">Least Liked</option>
+            </select>
+        </div>
+
+    {% for joke in jokes %}
+    <div class="joke" id="joke-{{ joke.id }}" onclick="location.href='{{ url_for('show_joke', joke_id=joke.id) }}'">
+        <div class="joke-top-part">
+            <div class="joke-title-container">
+                <div class="joke-title">{{ joke.title }}</div>
+                {% if joke.modified %}
+                <div class="edited"></div>
+                {% endif %}
+            </div>
+            <div class="joke-actions">
+                <button class="joke-modify" onclick="event.stopPropagation(); edit_joke({{joke.id}})"></button>
+                <button class="joke-delete" onclick="event.stopPropagation(); delete_joke({{joke.id}})"></button>
+            </div>
+        </div>
+        {% if joke.image %}
+        <div class="joke-image-container">
+            <img class="joke-image" src="{{ url_for('static', filename='/uploads/' ~ joke.image.img_url) }}" alt="Joke Image">
+        </div>
+        {% endif %}
+        <div class="joke-text">{{ joke.content }}</div>
+        <div class="joke-bottom-part">
+            <div class="joke-actions">
+                <div class="like-counter" id="score-{{ joke.id }}">{{ joke.score }}</div>
+                <button class="upvote" onclick="event.stopPropagation(); vote({{ joke.id }}, 'upvote')"></button>
+                <button class="downvote" onclick="event.stopPropagation(); vote({{ joke.id }}, 'downvote')"></button>
+            </div>
+            <div class="created-at">{{ joke.readable_time }}</div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div id="jokeTypeSelector" class="add-joke-container">
+        <div class="add-joke-container-content">
+            <div class="add-joke-container-header">
+                <h2 class="add-joke-header-title">Choose Joke Type</h2>
+                <button class="close-button" onclick="closeJokeTypeSelector()"></button>
+            </div>
+            <div class="add-joke-type-buttons">
+                <button type="button" class="text-button" onclick="openAddJokeContainer()">Text Joke</button>
+                <button type="button" class="image-button" onclick="openAddImageJokeContainer()">Image Joke</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addJokeContainer" class="add-joke-container">
+        <div class="add-joke-container-content">
+            <div class="add-joke-container-header">
+                <h2 class="add-joke-header-title">Add New Joke</h2>
+                <button class="close-button" onclick="closeAddJokeContainer()"></button>
+            </div>
+            <form action="/jokes/new" method="POST">
+                <div class="add-joke-form-group">
+                    <label class="form-label" for="jokeTitle">Joke Title</label>
+                    <input type="text" id="jokeTitle" name="title" class="form-input" placeholder="Enter a catchy title for your joke..." required>
+                </div>
+                <div class="add-joke-form-group">
+                    <label class="form-label" for="jokeText">Joke Content</label>
+                    <textarea id="jokeText" name="content" class="form-textarea" placeholder="Tell us your joke..." required></textarea>
+                </div>
+                <div class="add-joke-form-buttons">
+                    <button type="button" class="cancel-button" onclick="closeAddJokeContainer()">Cancel</button>
+                    <button type="submit" class="add-button">Add Joke</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="addImageJokeContainer" class="add-joke-container">
+        <div class="add-joke-container-content">
+            <div class="add-joke-container-header">
+                <h2 class="add-joke-header-title">Add New Joke</h2>
+                <button class="close-button" onclick="closeAddImageJokeContainer()"></button>
+            </div>
+            <form action="/jokes/newImageJoke" method="POST" enctype="multipart/form-data">
+                <div class="add-joke-form-group">
+                    <label class="form-label" for="imageJokeTitle">Joke Title</label>
+                    <input type="text" id="imageJokeTitle" name="title" class="form-input" placeholder="Enter a catchy title..." required>
+                </div>
+                <div class="add-joke-form-group">
+                    <label class="custom-file-upload">
+                        Upload Image
+                        <input class="form-image" type="file" id="imageJokeFile" name="img_url" accept="image/*" required>
+                    </label>
+                </div>
+                <div class="add-joke-form-buttons">
+                    <button type="button" class="cancel-button" onclick="closeAddImageJokeContainer()">Cancel</button>
+                    <button type="submit" class="add-button">Add Image Joke</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="editJokeContainer" class="edit-joke-container">
+        <div class="edit-joke-container-content">
+            <div class="edit-joke-container-header">
+                <h2 class="edit-joke-header-title">Edit Joke</h2>
+                <button class="close-button" onclick="closeEditJokeContainer()"></button>
+            </div>
+            <form action="" method="POST" id="editJokeForm">
+                <div class="edit-joke-form-group">
+                    <label class="form-label" for="editJokeTitle">Joke Title</label>
+                    <input type="text" id="editJokeTitle" name="title" class="form-input" placeholder="Enter a catchy title for your joke..." required>
+                </div>
+                <div class="edit-joke-form-group">
+                    <label class="form-label" for="editJokeText">Joke Content</label>
+                    <textarea id="editJokeText" name="content" class="form-textarea" placeholder="Tell us your joke..." required></textarea>
+                </div>
+                <div class="edit-joke-form-buttons">
+                    <button type="button" class="cancel-button" onclick="closeEditJokeContainer()">Cancel</button>
+                    <button type="submit" class="save-button">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

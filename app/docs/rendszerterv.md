@@ -1,5 +1,5 @@
 # Usecase ábra
-![](usecase_abra.png)
+![](../static/img/usecase_abra.png)
 
 # User stories
 1. János bácsi megnyitja a viccportált, hogy kikapcsolódjon a nap végén. Böngészi a vicceket, kiválasztja a neki tetszőket, és jegyzeteli a legjobbakat, hogy este meg tudja nevettetni a családját.
@@ -115,7 +115,7 @@
 22. Andris törli a hibás kommentjét, hogy a portál tartalma rendezett maradjon. A közösség könnyebben olvashatja a releváns kommenteket, így mindenki jobban élvezheti a vicceket.
 
 # Class diagram
-![](class_diagram.png)
+![](../static/img/class_diagram.png)
 
 # Adatbázis terv
-![](adatbazis_terv.png)
+![](../static/img/adatbazis_terv.png)
